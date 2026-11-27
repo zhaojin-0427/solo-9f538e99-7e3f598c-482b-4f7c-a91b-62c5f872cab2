@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "pdf-lib": "1.17.1",
-    "playwright": "1.65.1"
+    "playwright": "1.65.1",
+    "pdfjs-dist": "4.10.38"
   }
 }

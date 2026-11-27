@@ -95,6 +95,44 @@ body {
 .status-pill.is-error { background: var(--danger); color: #fff; }
 .status-pill.is-ok { background: #2e7d32; color: #fff; }
 
+/* ---------------- 版本切换（讲师版 / 学员版） ---------------- */
+
+.version-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.version-option { position: relative; cursor: pointer; }
+.version-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.version-option span {
+  display: block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #d7dde8;
+  transition: background 0.15s, color 0.15s;
+}
+.version-option span:hover { color: #fff; }
+.version-option input:checked + span {
+  background: #f5c542;
+  color: #1f2937;
+  font-weight: 700;
+}
+.version-option input:focus-visible + span {
+  outline: 2px solid #ffd97a;
+  outline-offset: 1px;
+}
+
 /* ---------------- 按钮 ---------------- */
 
 .btn {
@@ -374,6 +412,25 @@ body {
 .fn-ref::before { content: "["; }
 .fn-ref::after { content: "]"; }
 
+/* 讲师版答案：同一原文行内的 {{…}}，用浅黄底 + 深色下划线标出。
+   不设左右内边距：学员版按 .ans-run 的 client rect 逐行量宽做留白，
+   有内边距时行尾片段的 rect 与文字宽不一致，会让后续公开文字错位。 */
+.ans-run {
+  background: #fff2b8;
+  box-shadow: 0 0.08em 0 0 #b58a00;
+  border-radius: 0.12em;
+}
+.ans-run .fn-ref { color: #7a4e00; }
+
+/* 学员版答案留白：与讲师版答案逐视觉行等宽，只画一条虚线 */
+.ans-blank {
+  display: inline-block;
+  height: 1em;
+  vertical-align: baseline;
+  border-bottom: 0.06em dashed #b9b2a3;
+  background: transparent;
+}
+
 /* 页底脚注区：margin-top:auto 把它压到页底；
    正文 margin-bottom 保证与脚注之间的最小间距 */
 .page-body { margin-bottom: 4mm; }
@@ -416,6 +473,15 @@ body {
   font-style: normal;
 }
 .fn-text.is-empty::before { content: "（脚注内容未填写）"; }
+
+/* 学员版为“仅答案引用的脚注”原位留白：只占高度，不显示任何内容 */
+.fn-item.is-blank {
+  display: block;
+  border-radius: 1mm;
+}
+
+/* 整页脚注区只有答案留白时，分隔线仍占位但不着色，避免暗示隐藏内容 */
+.page-footnotes.blank-only { border-top-color: transparent; }
 
 .page-footer {
   flex: 0 0 auto;

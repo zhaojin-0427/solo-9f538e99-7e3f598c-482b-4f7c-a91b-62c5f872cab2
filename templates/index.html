@@ -8,9 +8,9 @@
 </head>
 <body>
   <div class="print-blocked-notice" role="alert">
-    讲义中存在“单独放在空白 A5 页也排不下”的正文行（或横向超宽行），<br>
-    打印已停用。<br><br>
-    请回到屏幕页面：调小正文字号，或缩短对应脚注，<br>
+    含答案的讲师版中存在“单独放在空白 A5 页也排不下”的正文行（或横向超宽行），<br>
+    讲师版与学员版共用页界，因此两版打印均已停用。<br><br>
+    请回到屏幕页面：调小正文字号，或缩短对应脚注 / 答案，<br>
     待问题消除后再打印 / 另存 PDF。
   </div>
   <header class="app-header">
@@ -22,10 +22,20 @@
       </div>
     </div>
     <div class="header-actions">
+      <div class="version-switch" role="radiogroup" aria-label="预览与打印版本">
+        <label class="version-option">
+          <input type="radio" name="version" value="teacher" checked>
+          <span>讲师版 · 含答案</span>
+        </label>
+        <label class="version-option">
+          <input type="radio" name="version" value="student">
+          <span>学员版 · 答案留白</span>
+        </label>
+      </div>
       <span id="status-pill" class="status-pill" role="status" aria-live="polite">准备中…</span>
       <button id="repaginate-btn" type="button" class="btn btn-ghost" title="按当前内容重新测量并分页">重新分页</button>
       <button id="print-btn" type="button" class="btn btn-primary" disabled>
-        <span class="print-icon" aria-hidden="true">⎙</span> 打印 / 另存 PDF
+        <span class="print-icon" aria-hidden="true">⎙</span> <span id="print-btn-label">打印讲师版 / 另存 PDF</span>
       </button>
     </div>
   </header>
@@ -39,7 +49,9 @@
           <legend>① 讲义正文</legend>
           <p class="hint">
             直接粘贴纯文本。脚注位置写成 <code>[^1]</code> 这样的编号；
-            换行会被保留，空行作为段间空行。
+            换行会被保留，空行作为段间空行。<br>
+            答案用 <code>{% raw %}{{…}}{% endraw %}</code> 标出，必须与原文在同一行内，里面也可以写
+            <code>[^编号]</code> 脚注引用。学员版会在原位留出等宽空白。
           </p>
           <textarea id="source-input" class="source-input" spellcheck="false"
             placeholder="例如：&#10;智能手机课的第一次讲义……[^1]&#10;&#10;第二段内容……[^2]"></textarea>
@@ -82,9 +94,11 @@
         <section class="card card-tip">
           <legend>打印说明</legend>
           <ul class="tip-list">
+            <li>页界按<strong>含答案的讲师版</strong>排定，学员版沿用同一套页界：同一段文字在两版落在同一页。</li>
             <li>纸张已设为 <strong>A5、页边距 0</strong>，每页就是预览中的一张 A5。</li>
+            <li>打印前可切换 <strong>讲师版 / 学员版</strong>，当前选中的版本就是预览与打印的版本。</li>
             <li>在打印对话框中把缩放设为 <strong>100% / 实际大小</strong>，即可与预览完全一致。</li>
-            <li>存在“空白页也放不下”的超限行时，打印会停用；请调小字号或缩短对应脚注。</li>
+            <li>存在“空白页也放不下”的超限行时，两版打印都会停用；请调小字号或缩短对应脚注。</li>
           </ul>
         </section>
       </div>
